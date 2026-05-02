@@ -8,14 +8,12 @@ console.log("[Next] build with chunk: ", !disableChunk);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ["rt-client"],
-  webpack: (config) => {
-    config.externals.push("bufferutil", "utf-8-validate");
-    return config;
-  },
-};
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.svg$/,
+      use: ["@svgr/webpack"],
+    });
 
-module.exports = nextConfig;
 
     if (disableChunk) {
       config.plugins.push(
